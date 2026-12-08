@@ -1,7 +1,13 @@
 from pathlib import Path
 import shutil
+import sys
 
 folder = Path(input("Enter the directory path: "))
+
+if not folder.is_dir():
+    print("Type an existent directory path")
+    sys.exit(1)
+
 
 for item in folder.iterdir():
     if item.is_file():
